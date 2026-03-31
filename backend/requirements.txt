@@ -1,0 +1,9 @@
+supabase
+fastapi
+uvicorn[standard]
+webauthn
+cryptography
+python-dotenv
+pydantic
+pydantic-settings
+PyJWT
