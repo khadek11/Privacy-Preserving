@@ -38,7 +38,7 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50 to-green-50">
+    <div className="min-h-screen bg-gray-50">
       {page === 'login' && (
         <LoginPage 
           onSuccess={() => {
