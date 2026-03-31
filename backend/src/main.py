@@ -9,7 +9,12 @@ app = FastAPI(title="Privacy-Preserving Authentication")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:3001"],
+    allow_origins=[
+        "http://localhost:3000", 
+        "http://localhost:3001",
+        "http://192.168.0.103:3000",
+        "http://192.168.0.103:3001"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
