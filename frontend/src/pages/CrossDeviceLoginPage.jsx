@@ -53,50 +53,77 @@ export default function CrossDeviceLoginPage({ onSuccess, onBackClick }) {
   }, [sessionId, onSuccess]);
 
   return (
-    <div className="flex items-center justify-center min-h-screen">
-      <div className="bg-white rounded-lg shadow-xl p-8 max-w-md w-full">
-        <h2 className="text-2xl font-bold text-teal-700 mb-2">Sign in from Another Device</h2>
-        <p className="text-gray-600 mb-6">
-          Scan this QR code with your phone to sign in.
-        </p>
-
-        {error && (
-          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-            {error}
-          </div>
-        )}
-
-        {status === 'authenticated' && (
-          <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-            Signed in successfully!
-          </div>
-        )}
-
-        {!qrDataUrl && loading && (
-          <div className="text-center py-8">
-            <div className="inline-block animate-spin h-8 w-8 border-4 border-teal-600 border-t-transparent rounded-full"></div>
-          </div>
-        )}
-
-        {qrDataUrl && (
-          <div className="flex justify-center mb-6">
-            <img src={qrDataUrl} alt="QR Code" className="border-4 border-gray-300 rounded" />
-          </div>
-        )}
-
-        <div className="text-center mb-4">
-          <p className="text-sm text-gray-600">
-            {status === 'waiting' ? 'Waiting for authentication...' : ''}
-            {status === 'authenticated' ? 'Authentication received!' : ''}
-          </p>
+    <div className="min-h-screen flex items-center justify-center px-4">
+      <div className="w-full max-w-sm">
+        {/* Header Section */}
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Sign In Securely</h1>
+          <p className="text-gray-600 text-sm">Scan QR code on another device</p>
         </div>
 
-        <button
-          onClick={onBackClick}
-          className="w-full text-teal-600 hover:underline font-semibold"
-        >
-          Back to login
-        </button>
+        {/* Main Card */}
+        <div className="bg-white rounded-2xl shadow-lg p-8 mb-6">
+          {error && (
+            <div className="bg-red-50 border-l-4 border-red-500 text-red-800 px-4 py-3 rounded mb-6 text-sm">
+              <p className="font-medium">Error</p>
+              <p>{error}</p>
+            </div>
+          )}
+
+          {status === 'authenticated' && (
+            <div className="bg-green-50 border-l-4 border-green-500 text-green-800 px-4 py-3 rounded mb-6 text-sm">
+              <p className="font-medium">✓ Signed In</p>
+              <p>Redirecting to your dashboard...</p>
+            </div>
+          )}
+
+          <div className="text-center mb-6">
+            <p className="text-gray-700 text-sm font-medium mb-6">
+              {status === 'waiting'
+                ? 'Scan this QR code with your phone to complete sign-in'
+                : 'Authentication received!'}
+            </p>
+
+            {!qrDataUrl && loading && (
+              <div className="flex justify-center py-8">
+                <div className="inline-block animate-spin h-10 w-10 border-4 border-gray-300 border-t-gray-900 rounded-full"></div>
+              </div>
+            )}
+
+            {qrDataUrl && (
+              <div className="bg-gray-50 p-6 rounded-xl border-2 border-gray-200 inline-block">
+                <img src={qrDataUrl} alt="QR Code" className="w-auto" />
+              </div>
+            )}
+          </div>
+
+          {/* Instructions */}
+          {qrDataUrl && status === 'waiting' && (
+            <div className="bg-blue-50 border-l-4 border-blue-500 text-blue-900 px-4 py-3 rounded mb-6 text-xs">
+              <p className="font-medium mb-2">How to sign in:</p>
+              <ol className="list-decimal list-inside space-y-1 text-xs">
+                <li>Open your phone's camera or QR scanner</li>
+                <li>Point at the QR code above</li>
+                <li>Tap the link to authenticate</li>
+              </ol>
+            </div>
+          )}
+
+          {/* Divider */}
+          <div className="relative my-6">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-gray-200"></div>
+            </div>
+          </div>
+
+          {/* Back Button */}
+          <button
+            onClick={onBackClick}
+            className="w-full text-gray-700 hover:text-gray-900 font-medium text-sm py-2 px-3 rounded-lg hover:bg-gray-50 transition-colors"
+          >
+            ← Back to login
+          </button>
+        </div>
       </div>
     </div>
   );
