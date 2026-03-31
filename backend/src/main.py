@@ -10,6 +10,7 @@ app = FastAPI(title="Privacy-Preserving Authentication")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
+        "https://privacy-auth-frontend.onrender.com",
         "http://localhost:3000", 
         "http://localhost:3001",
         "http://192.168.0.103:3000",
